@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8e8ef">
+<title>假名小练习｜Kana Practice</title>
+<style>
+:root{--pink:#d96f98;--pink2:#f6dce7;--ink:#46343d;--muted:#907d86;--paper:#fffafd;--line:#f0dce5;--green:#4b9877;--red:#c85e6e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fff8fb,#f9edf2 55%,#fffafd);font-family:system-ui,-apple-system,"Noto Sans CJK SC",sans-serif;color:var(--ink);min-height:100vh}
+main{max-width:720px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--pink);font-weight:700}.title{font-size:27px;font-weight:800;margin:4px 0}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:#fff9fc;color:var(--muted);font-size:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 10px 30px #9b557010;margin:14px 0}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:7px;font-weight:650}select,button{font:inherit}select{width:100%;border:1px solid var(--line);background:#fffafd;padding:11px 12px;border-radius:12px;color:var(--ink)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.modebar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.mode{border:1px solid var(--line);background:#fffafd;color:var(--muted);border-radius:99px;padding:9px 13px;font-size:13px}.mode.active{background:var(--pink2);border-color:#e9b7cb;color:#9e4569;font-weight:700}
+.question{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#fffafd,#fff2f7);border:1px solid var(--line);border-radius:20px;margin-top:14px;padding:18px}
+.prompt{font-size:13px;color:var(--muted)}.kana{font-size:86px;line-height:1.2;font-weight:650;margin:10px 0;color:#563c48}.answerHint{font-size:14px;color:var(--muted);min-height:22px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.answer{border:1px solid var(--line);background:white;border-radius:14px;padding:14px 8px;font-size:19px;color:var(--ink);min-height:54px}.answer:disabled{opacity:.8}.answer.correct{background:#edf8f1;border-color:#a9d8bd;color:#286c4b}.answer.wrong{background:#fff0f1;border-color:#e8b3ba;color:#a33f50}
+.primary{border:0;background:var(--pink);color:white;border-radius:14px;padding:13px 18px;font-weight:750;box-shadow:0 5px 12px #d96f9830}.secondary{border:1px solid var(--line);background:white;color:#81576a;border-radius:14px;padding:12px 15px;font-weight:650}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}.feedback{min-height:26px;text-align:center;margin-top:10px;font-size:14px;font-weight:650}.good{color:var(--green)}.bad{color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#fff7fa;border-radius:14px;padding:12px;text-align:center}.stat b{display:block;font-size:22px;color:#a64e73}.stat span{font-size:11px;color:var(--muted)}
+.tablegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}.cell{border:1px solid var(--line);background:#fffafd;border-radius:10px;padding:9px 3px;text-align:center}.cell b{display:block;font-size:24px}.cell small{color:var(--muted);font-size:10px}.cell.missed{background:#fff0f1;border-color:#e8b3ba}
+.note{font-size:12px;color:var(--muted);line-height:1.6}.hidden{display:none!important}
+@media(max-width:420px){main{padding:18px 12px 30px}.title{font-size:24px}.kana{font-size:76px}.panel{padding:14px}.answers{gap:8px}.answer{font-size:17px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="eyebrow">KANA PRACTICE · V1.0</div><div class="title">假名小练习 🌸</div><div class="sub">慢慢认熟，再把它们混在一起。</div></div><div class="pill">离线可用</div></header>
+<section class="panel">
+ <div class="controls">
+  <div><label for="script">假名类型</label><select id="script"><option value="hira">平假名</option><option value="kata">片假名</option><option value="both">平假名＋片假名</option></select></div>
+  <div><label for="scope">练习范围</label><select id="scope"><option value="all">全部清音</option><option value="a">あ行 / ア行</option><option value="ka">か行 / カ行</option><option value="sa">さ行 / サ行</option><option value="ta">た行 / タ行</option><option value="na">な行 / ナ行</option><option value="ha">は行 / ハ行</option><option value="ma">ま行 / マ行</option><option value="ya">や行 / ヤ行</option><option value="ra">ら行 / ラ行</option><option value="wa">わ行 / ワ行</option></select></div>
+ </div>
+ <div class="modebar" aria-label="练习模式">
+  <button class="mode active" data-mode="romaji">假名 → 罗马音</button>
+  <button class="mode" data-mode="kana">罗马音 → 假名</button>
+  <button class="mode" data-mode="pair">平假名 ↔ 片假名</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="count">0</b><span>已答题</span></div><div class="stat"><b id="accuracy">—</b><span>正确率</span></div><div class="stat"><b id="streak">0</b><span>连续答对</span></div>
+ </div>
+ <div class="question"><div class="prompt" id="prompt">这个假名的罗马音是？</div><div class="kana" id="question">あ</div><div class="answerHint" id="hint">选择下方正确答案</div></div>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="actions"><button class="primary" id="next" disabled>下一题</button><button class="secondary" id="reveal">显示答案</button><button class="secondary" id="reset">重置统计</button></div>
+</section>
+<section class="panel">
+ <div style="font-weight:750;margin-bottom:4px">本轮掌握情况</div><div class="note">答错的假名会标记出来。可以先按行练习，再切换到全部清音。</div>
+ <div class="tablegrid" id="review"></div>
+</section>
+<p class="note">说明：本版本先包含平假名、片假名基础清音（46 个基本音）。浊音、半浊音、拗音和听音功能可以在后续版本添加。练习记录仅保存在当前页面内存中，刷新后会重置。</p>
+</main>
+<script>
+const rows = [
+ ['a',['あ','い','う','え','お'],['ア','イ','ウ','エ','オ'],['a','i','u','e','o']],
+ ['ka',['か','き','く','け','こ'],['カ','キ','ク','ケ','コ'],['ka','ki','ku','ke','ko']],
+ ['sa',['さ','し','す','せ','そ'],['サ','シ','ス','セ','ソ'],['sa','shi','su','se','so']],
+ ['ta',['た','ち','つ','て','と'],['タ','チ','ツ','テ','ト'],['ta','chi','tsu','te','to']],
+ ['na',['な','に','ぬ','ね','の'],['ナ','ニ','ヌ','ネ','ノ'],['na','ni','nu','ne','no']],
+ ['ha',['は','ひ','ふ','へ','ほ'],['ハ','ヒ','フ','ヘ','ホ'],['ha','hi','fu','he','ho']],
+ ['ma',['ま','み','む','め','も'],['マ','ミ','ム','メ','モ'],['ma','mi','mu','me','mo']],
+ ['ya',['や','ゆ','よ'],['ヤ','ユ','ヨ'],['ya','yu','yo']],
+ ['ra',['ら','り','る','れ','ろ'],['ラ','リ','ル','レ','ロ'],['ra','ri','ru','re','ro']],
+ ['wa',['わ','を','ん'],['ワ','ヲ','ン'],['wa','wo','n']]
+];
+let mode='romaji', current=null, locked=false, total=0, correct=0, streak=0, wrongSet=new Set(), seenSet=new Set();
+const $=id=>document.getElementById(id);
+function pool(){
+ const scope=$('scope').value, script=$('script').value;
+ return rows.filter(r=>scope==='all'||r[0]===scope).flatMap(r=>r[1].map((h,i)=>({h,k:r[2][i],r:r[3][i]}))).flatMap(x=>script==='hira'?[{...x,q:x.h,a:x.r,kind:'romaji'}]:script==='kata'?[{...x,q:x.k,a:x.r,kind:'romaji'}]:[{...x,q:x.h,a:x.r,kind:'romaji'},{...x,q:x.k,a:x.r,kind:'romaji'}]);
+}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function makeQuestion(){
+ locked=false; $('next').disabled=true; $('feedback').textContent='';$('feedback').className='feedback';$('hint').textContent='选择下方正确答案';
+ let p=pool(); if(mode==='pair' && $('script').value!=='both'){$('script').value='both';p=pool();}
+ let item=p[Math.floor(Math.random()*p.length)];
+ if(mode==='romaji'){current={...item,answer:item.r,question:item.q,prompt:'这个假名的罗马音是？'};}
+ else if(mode==='kana'){
+   const choices=$('script').value==='kata'?['k']:['h','k'];
+   const target=choices[Math.floor(Math.random()*choices.length)];
+   current={...item,answer:target==='h'?item.h:item.k,question:item.r,prompt:'这个罗马音对应哪个假名？'};
+ } else {current={...item,answer:item.h===item.q?item.k:item.h,question:item.h,prompt:'请选择对应的片假名 / 平假名',pair:true};}
+ $('question').textContent=current.question;$('prompt').textContent=current.prompt;
+ let all=pool(), opts;
+ if(mode==='romaji') opts=shuffle([item.r,...shuffle(all.filter(x=>x.r!==item.r).map(x=>x.r)).slice(0,3)]);
+ else if(mode==='kana'){opts=shuffle([current.answer,...shuffle(all.flatMap(x=>[x.h,x.k]).filter(x=>x!==current.answer)).slice(0,3)]);}
+ else {opts=shuffle([current.answer,...shuffle(all.map(x=>x.k)).filter(x=>x!==current.answer).slice(0,3)]);}
+ $('answers').innerHTML='';opts.forEach(o=>{let b=document.createElement('button');b.className='answer';b.textContent=o;b.onclick=()=>choose(o,b);$('answers').appendChild(b)});
+ renderReview();
+}
+function choose(value,btn){
+ if(locked)return;locked=true;total++;seenSet.add(current.h);
+ const ok=value===current.answer;if(ok){correct++;streak++;}else{streak=0;wrongSet.add(current.h);}
+ [...$('answers').children].forEach(b=>{b.disabled=true;if(b.textContent===current.answer)b.classList.add('correct');if(b===btn&&!ok)b.classList.add('wrong')});
+ $('feedback').textContent=ok?'答对啦！いいね！ ✨':`再记一下：${current.h} / ${current.k} = ${current.r}`;
+ $('feedback').className='feedback '+(ok?'good':'bad');$('hint').textContent=ok?'很好，继续保持！':'正确答案已标出，下一题再试试。';
+ $('count').textContent=total;$('accuracy').textContent=Math.round(correct/total*100)+'%';$('streak').textContent=streak;$('next').disabled=false;renderReview();
+}
+function reveal(){
+ if(locked)return;locked=true;wrongSet.add(current.h);seenSet.add(current.h);
+ $('feedback').textContent=`答案：${current.answer}`;$('feedback').className='feedback';$('hint').textContent='这题先记下来，下一题继续。';
+ [...$('answers').children].forEach(b=>{b.disabled=true;if(b.textContent===current.answer)b.classList.add('correct')});$('next').disabled=false;renderReview();
+}
+function renderReview(){
+ $('review').innerHTML='';pool().forEach(x=>{let d=document.createElement('div');d.className='cell'+(wrongSet.has(x.h)?' missed':'');d.innerHTML=`<b>${x.q}</b><small>${x.r}</small>`;$('review').appendChild(d)});
+}
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;makeQuestion()});
+$('next').onclick=makeQuestion;$('reveal').onclick=reveal;
+$('reset').onclick=()=>{total=correct=streak=0;wrongSet.clear();seenSet.clear();$('count').textContent='0';$('accuracy').textContent='—';$('streak').textContent='0';makeQuestion()};
+$('scope').onchange=makeQuestion;$('script').onchange=makeQuestion;
+makeQuestion();
+</script>
+</body></html>
